@@ -107,7 +107,7 @@ INSERT into user_lists(user_uuid, group_uuid) VALUES (
 CREATE TABLE public.piggy_banks
 (
     uuid uuid DEFAULT uuid_generate_v4() PRIMARY KEY NOT NULL,
-    name varchar(100) NOT NULL,
+    name text NOT NULL,
     description text DEFAULT NULL ,
     amount int DEFAULT 0 NOT NULL,
     group_uuid uuid NOT NULL,
