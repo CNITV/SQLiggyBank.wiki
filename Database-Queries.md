@@ -6,11 +6,11 @@ These are the queries to replicate the creation of the SQLiggyBank database. Exa
 CREATE TABLE users
 (
   uuid uuid DEFAULT uuid_generate_v4() PRIMARY KEY NOT NULL,
-  username varchar(100) NOT NULL,
-  password varchar(65) NOT NULL,
-  first_name varchar(20) DEFAULT NULL,
-  last_name varchar(20) DEFAULT NULL,
-  email varchar(50) DEFAULT NULL
+  username text NOT NULL,
+  password text NOT NULL,
+  first_name text DEFAULT NULL,
+  last_name text DEFAULT NULL,
+  email text DEFAULT NULL
 );
 CREATE UNIQUE INDEX users_uuid_uindex ON users (uuid);
 CREATE UNIQUE INDEX users_username_uindex ON users (username);
