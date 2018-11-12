@@ -44,7 +44,7 @@ crpyt('AmParolaMare', <function that generates salt>)
 CREATE TABLE public.groups
 (
     uuid uuid DEFAULT uuid_generate_v4() PRIMARY KEY NOT NULL,
-    name varchar(50) NOT NULL,
+    name text NOT NULL,
     description text DEFAULT NULL,
     owner_uid uuid NOT NULL,
     CONSTRAINT admins_key FOREIGN KEY (owner_uid) REFERENCES public.users (uuid)
