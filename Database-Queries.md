@@ -14,6 +14,7 @@ CREATE TABLE users
 );
 CREATE UNIQUE INDEX users_uuid_uindex ON users (uuid);
 CREATE UNIQUE INDEX users_username_uindex ON users (username);
+CREATE UNIQUE INDEX users_lower_email_uindex ON users (lower(email));
 COMMENT ON TABLE users IS 'This is the table that contains all the users for SQLiggyBank.';
 ```
 
