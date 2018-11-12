@@ -109,7 +109,7 @@ CREATE TABLE public.piggy_banks
     uuid uuid DEFAULT uuid_generate_v4() PRIMARY KEY NOT NULL,
     name text NOT NULL,
     description text DEFAULT NULL ,
-    amount int DEFAULT 0 NOT NULL,
+    amount int DEFAULT 0 NOT NULL,+
     group_uuid uuid NOT NULL,
     CONSTRAINT group_key FOREIGN KEY (group_uuid) REFERENCES public.groups (uuid)
 );
@@ -186,7 +186,7 @@ INSERT INTO transaction(piggy_bank_uuid, payee_uuid, amount, description, tags) 
 CREATE TABLE public.goals
 (
     uuid uuid DEFAULT uuid_generate_v4() PRIMARY KEY NOT NULL,
-    name varchar(100) NOT NULL,
+    name text NOT NULL,
     description text DEFAULT NULL,
     target_amount int DEFAULT 0 NOT NULL,
     deadline timestamp DEFAULT now() + interval '1 week' NOT NULL,
