@@ -25,12 +25,12 @@ COMMENT ON TABLE users IS 'This is the table that contains all the users for SQL
 ```sql
 INSERT INTO users(username, password) VALUES (
 'IonGlanetasu',
-'AmParolaMare'
+crypt('AmParolaMare', <function that generates salt>)
 );
 
 INSERT INTO users(username, password, first_name, last_name, email) VALUES (
 'IonGlanetasu',
-'AmParolaMare',
+crpyt('AmParolaMare', <function that generates salt>)
 'Ion',
 'Glanetasu',
 'ion@glanetasu.org');
