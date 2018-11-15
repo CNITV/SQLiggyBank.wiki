@@ -101,10 +101,10 @@ INSERT into group_lists(user_uuid, group_uuid) VALUES (
 
 ---
 
-## "piggy_banks" CREATE TABLE Query
+## "banks" CREATE TABLE Query
 
 ```sql
-CREATE TABLE public.piggy_banks
+CREATE TABLE public.banks
 (
     uuid uuid DEFAULT uuid_generate_v4() PRIMARY KEY NOT NULL,
     name text NOT NULL,
@@ -113,23 +113,23 @@ CREATE TABLE public.piggy_banks
     group_uuid uuid NOT NULL,
     CONSTRAINT group_key FOREIGN KEY (group_uuid) REFERENCES public.groups (uuid)
 );
-CREATE UNIQUE INDEX piggy_banks_uuid_uindex ON public.piggy_banks (uuid);
-CREATE UNIQUE INDEX piggy_banks_name_uindex ON public.piggy_banks (name);
-COMMENT ON TABLE public.piggy_banks IS 'This is the table that contains all the piggy banks for SQLiggyBank. A piggy bank is a place where members of a group can gather money for whatever purpose. This money is accounted for by transactions.';
+CREATE UNIQUE INDEX banks_uuid_uindex ON public.banks (uuid);
+CREATE UNIQUE INDEX banks_name_uindex ON public.banks (name);
+COMMENT ON TABLE public.banks IS 'This is the table that contains all the piggy banks for SQLiggyBank. A piggy bank is a place where members of a group can gather money for whatever purpose. This money is accounted for by transactions.';
 ```
 
 ----
 
-## "piggy_banks" INSERT Query
+## "banks" INSERT Query
 
 ```sql
 
-INSERT INTO piggy_banks(name, group_uuid) VALUES(
+INSERT INTO banks(name, group_uuid) VALUES(
 'Test Piggy Bank',
 'GROUP_UUID'
 );
 
-INSERT INTO piggy_banks(name, description, amount, group_uuid) VALUES(
+INSERT INTO banks(name, description, amount, group_uuid) VALUES(
 'Test Piggy Bank',
 'This is a description for the piggy bank. Get some money in here!',
 178,
@@ -151,7 +151,7 @@ CREATE TABLE public.transactions
   timestamp TIMESTAMP DEFAULT now(),
   description text DEFAULT NULL,
   tags varchar(100) DEFAULT NULL,
-  CONSTRAINT piggy_bank_key FOREIGN KEY (piggy_bank_uuid) REFERENCES public.piggy_banks (uuid),
+  CONSTRAINT piggy_bank_key FOREIGN KEY (piggy_bank_uuid) REFERENCES public.banks (uuid),
   CONSTRAINT payee_key FOREIGN KEY (payee_uuid) REFERENCES public.users (uuid)
 );
 CREATE UNIQUE INDEX transactions_uuid_uindex ON public.transactions (uuid);
@@ -192,7 +192,7 @@ CREATE TABLE public.goals
     deadline timestamp DEFAULT now() + interval '1 week' NOT NULL,
     expiry_date timestamp DEFAULT now() + interval '6 months' NOT NULL,
     piggy_bank_uuid uuid NOT NULL,
-    CONSTRAINT piggy_bank_key FOREIGN KEY (piggy_bank_uuid) REFERENCES public.piggy_banks (uuid)
+    CONSTRAINT piggy_bank_key FOREIGN KEY (piggy_bank_uuid) REFERENCES public.banks (uuid)
 );
 CREATE UNIQUE INDEX goals_uuid_uindex ON public.goals (uuid);
 COMMENT ON TABLE public.goals IS 'This is the table that contains all the goals for SQLiggyBank. A goal is an amount of money designated for a piggy bank to have by some deadline.';
