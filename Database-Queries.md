@@ -155,10 +155,10 @@ CREATE TABLE public.deposits
   CONSTRAINT payee_key FOREIGN KEY (payee_uuid) REFERENCES public.users (uuid)
 );
 CREATE UNIQUE INDEX transactions_uuid_uindex ON public.deposits (uuid);
-COMMENT ON TABLE public.deposits IS 'This is the table that contains all the deposit for SQLiggyBank. A deposit is a transaction to insert money in a piggy bank by anyone.';
+COMMENT ON TABLE public.deposits IS 'This is the table that contains all the deposits for SQLiggyBank. A deposit is a transaction to insert money in a piggy bank by anyone.';
 ```
 
------
+----
 
 ## "deposits" INSERT Query
 
@@ -178,7 +178,39 @@ INSERT INTO deposits(piggy_bank_uuid, payee_uuid, amount, description, tags) VAL
 );
 ```
 
------
+----
+
+## "withdrawals" CREATE TABLE Query
+
+```sql
+CREATE TABLE public.withdrawals
+(
+  uuid uuid DEFAULT uuid_generate_v4() PRIMARY KEY NOT NULL,
+  amount int DEFAULT 0 NOT NULL,
+  piggy_bank_uuid uuid NOT NULL,
+  timestamp TIMESTAMP DEFAULT now(),
+  description text DEFAULT NULL,
+  tags text[] DEFAULT NULL,
+  CONSTRAINT piggy_bank_key FOREIGN KEY (piggy_bank_uuid) REFERENCES public.banks (uuid),
+);
+CREATE UNIQUE INDEX transactions_uuid_uindex ON public.deposits (uuid);
+COMMENT ON TABLE public.deposits IS 'This is the table that contains all the withdrawals for SQLiggyBank. A withdrawal is a transaction to remove money from a piggy bank by the group administrator.';
+```
+
+----
+
+## "withdrawals" INSERT Query
+
+```sql
+INSERT INTO withdrawals(piggy_bank_uuid, amount, description, tags) VALUES (
+'PIGGY_BANK_UUID',
+12,
+'This is a transaction description, enjoy!',
+'fun, transaction, test, useless, ihavenolife'
+);
+```
+
+----
 
 ## "goals" CREATE TABLE Query
 
