@@ -3,7 +3,7 @@ These are the queries to replicate the creation of the SQLiggyBank database. Exa
 ## "users" CREATE TABLE Query
 
 ```sql
-CREATE TABLE users
+CREATE TABLE public.users
 (
   uuid uuid DEFAULT uuid_generate_v4() PRIMARY KEY NOT NULL,
   username text NOT NULL,
@@ -12,10 +12,10 @@ CREATE TABLE users
   last_name text DEFAULT NULL,
   email text DEFAULT NULL
 );
-CREATE UNIQUE INDEX users_uuid_uindex ON users (uuid);
-CREATE UNIQUE INDEX users_username_uindex ON users (username);
-CREATE UNIQUE INDEX users_lower_email_uindex ON users (lower(email));
-COMMENT ON TABLE users IS 'This is the table that contains all the users for SQLiggyBank.';
+CREATE UNIQUE INDEX users_uuid_uindex ON public.users (uuid);
+CREATE UNIQUE INDEX users_username_uindex ON public.users (username);
+CREATE UNIQUE INDEX users_lower_email_uindex ON public.users (lower(email)) WHERE email IS NOT NULL;
+COMMENT ON TABLE public.users IS 'This is the table that contains all the users for SQLiggyBank.';
 ```
 
 ---
@@ -47,11 +47,11 @@ CREATE TABLE public.groups
     name text NOT NULL,
     description text DEFAULT NULL,
     owner_uid uuid NOT NULL,
-    CONSTRAINT admins_key FOREIGN KEY (owner_uid) REFERENCES public.users (uuid)
+    CONSTRAINT admin_key FOREIGN KEY (owner_uid) REFERENCES public.users (uuid)
 );
 CREATE UNIQUE INDEX groups_uuid_uindex ON public.groups (uuid);
 CREATE UNIQUE INDEX groups_name_uindex ON public.groups (name);
-COMMENT ON TABLE public.groups IS 'This is the table that contains all groups for SQLiggyBank. A group contains multiple users and can hold multiple piggybanks.';
+COMMENT ON TABLE public.groups IS 'This is the table that contains all groups for SQLiggyBank. A group contains multiple users and can hold multiple banks.';
 ```
 
 ---
@@ -109,13 +109,13 @@ CREATE TABLE public.banks
     uuid uuid DEFAULT uuid_generate_v4() PRIMARY KEY NOT NULL,
     name text NOT NULL,
     description text DEFAULT NULL ,
-    amount int DEFAULT 0 NOT NULL,+
+    amount int DEFAULT 0 NOT NULL,
     group_uuid uuid NOT NULL,
     CONSTRAINT group_key FOREIGN KEY (group_uuid) REFERENCES public.groups (uuid)
 );
 CREATE UNIQUE INDEX banks_uuid_uindex ON public.banks (uuid);
 CREATE UNIQUE INDEX banks_name_uindex ON public.banks (name);
-COMMENT ON TABLE public.banks IS 'This is the table that contains all the piggy banks for SQLiggyBank. A piggy bank is a place where members of a group can gather money for whatever purpose. This money is accounted for by transactions.';
+COMMENT ON TABLE public.banks IS 'This is the table that contains all the banks for SQLiggyBank. A bank is a place where members of a group can gather money for whatever purpose. This money is accounted for by transactions(either deposits or withdrawals).';
 ```
 
 ----
@@ -146,16 +146,16 @@ CREATE TABLE public.deposits
 (
   uuid uuid DEFAULT uuid_generate_v4() PRIMARY KEY NOT NULL,
   amount int DEFAULT 0 NOT NULL,
-  piggy_bank_uuid uuid NOT NULL,
+  bank_uuid uuid NOT NULL,
   payee_uuid uuid NOT NULL,
   timestamp TIMESTAMP DEFAULT now(),
   description text DEFAULT NULL,
   tags text[] DEFAULT NULL,
-  CONSTRAINT piggy_bank_key FOREIGN KEY (piggy_bank_uuid) REFERENCES public.banks (uuid),
+  CONSTRAINT bank_key FOREIGN KEY (bank_uuid) REFERENCES public.banks (uuid),
   CONSTRAINT payee_key FOREIGN KEY (payee_uuid) REFERENCES public.users (uuid)
 );
 CREATE UNIQUE INDEX deposits_uuid_uindex ON public.deposits (uuid);
-COMMENT ON TABLE public.deposits IS 'This is the table that contains all the deposits for SQLiggyBank. A deposit is a transaction to insert money in a piggy bank by anyone.';
+COMMENT ON TABLE public.deposits IS 'This is the table that contains all the deposits for SQLiggyBank. A deposit is a transaction to insert money in a bank by anyone.';
 ```
 
 ----
@@ -163,14 +163,14 @@ COMMENT ON TABLE public.deposits IS 'This is the table that contains all the dep
 ## "deposits" INSERT Query
 
 ```sql
-INSERT INTO deposits(piggy_bank_uuid, payee_uuid, amount) VALUES(
-'PIGGY_BANK_UUID',
+INSERT INTO deposits(bank_uuid, payee_uuid, amount) VALUES(
+'BANK_UUID',
 'PAYEE_UUID',
 12
 )
 
-INSERT INTO deposits(piggy_bank_uuid, payee_uuid, amount, description, tags) VALUES (
-'PIGGY_BANK_UUID',
+INSERT INTO deposits(bank_uuid, payee_uuid, amount, description, tags) VALUES (
+'BANK_UUID',
 'PAYEE_UUID',
 12,
 'This is a transaction description, enjoy!',
@@ -187,14 +187,14 @@ CREATE TABLE public.withdrawals
 (
   uuid uuid DEFAULT uuid_generate_v4() PRIMARY KEY NOT NULL,
   amount int DEFAULT 0 NOT NULL,
-  piggy_bank_uuid uuid NOT NULL,
+  bank_uuid uuid NOT NULL,
   timestamp TIMESTAMP DEFAULT now(),
   description text DEFAULT NULL,
   tags text[] DEFAULT NULL,
-  CONSTRAINT piggy_bank_key FOREIGN KEY (piggy_bank_uuid) REFERENCES public.banks (uuid),
+  CONSTRAINT bank_key FOREIGN KEY (bank_uuid) REFERENCES public.banks (uuid),
 );
 CREATE UNIQUE INDEX withdrawals_uuid_uindex ON public.withdrawals (uuid);
-COMMENT ON TABLE public.withdrawals IS 'This is the table that contains all the withdrawals for SQLiggyBank. A withdrawal is a transaction to remove money from a piggy bank by the group administrator.';
+COMMENT ON TABLE public.withdrawals IS 'This is the table that contains all the withdrawals for SQLiggyBank. A withdrawal is a transaction to remove money from a bank by the group administrator.';
 ```
 
 ----
@@ -202,8 +202,8 @@ COMMENT ON TABLE public.withdrawals IS 'This is the table that contains all the 
 ## "withdrawals" INSERT Query
 
 ```sql
-INSERT INTO withdrawals(piggy_bank_uuid, amount, description, tags) VALUES (
-'PIGGY_BANK_UUID',
+INSERT INTO withdrawals(bank_uuid, amount, description, tags) VALUES (
+'BANK_UUID',
 12,
 'This is a transaction description, enjoy!',
 'fun, transaction, test, useless, ihavenolife'
@@ -222,11 +222,11 @@ CREATE TABLE public.goals
     description text DEFAULT NULL,
     target_amount int DEFAULT 0 NOT NULL,
     deadline timestamp DEFAULT now() + interval '1 week' NOT NULL,
-    piggy_bank_uuid uuid NOT NULL,
-    CONSTRAINT piggy_bank_key FOREIGN KEY (piggy_bank_uuid) REFERENCES public.banks (uuid)
+    bank_uuid uuid NOT NULL,
+    CONSTRAINT bank_key FOREIGN KEY (bank_uuid) REFERENCES public.banks (uuid)
 );
 CREATE UNIQUE INDEX goals_uuid_index ON public.goals (uuid);
-COMMENT ON TABLE public.goals IS 'This is the table that contains all the goals for SQLiggyBank. A goal is an amount of money designated for a piggy bank to have by some deadline.';
+COMMENT ON TABLE public.goals IS 'This is the table that contains all the goals for SQLiggyBank. A goal is an amount of money designated for a bank to have by some deadline.';
 ```
 
 -----
@@ -234,10 +234,10 @@ COMMENT ON TABLE public.goals IS 'This is the table that contains all the goals 
 ## "goals" INSERT Query
 
 ```sql
-INSERT INTO goals(name, description, target_amount, piggy_bank_uuid) VALUES(
+INSERT INTO goals(name, description, target_amount, bank_uuid) VALUES(
 'Test Goal',
 'This is a test goal. Let us try to get 100 bucks in the bank!',
 100,
-'PIGGY_BANK_UUID'
+'BANK_UUID'
 );
 ```
