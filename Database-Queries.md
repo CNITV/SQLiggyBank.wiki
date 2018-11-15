@@ -193,7 +193,7 @@ CREATE TABLE public.withdrawals
   tags text[] DEFAULT NULL,
   CONSTRAINT piggy_bank_key FOREIGN KEY (piggy_bank_uuid) REFERENCES public.banks (uuid),
 );
-CREATE UNIQUE INDEX withdrawals_uuid_uindex ON public.deposits (uuid);
+CREATE UNIQUE INDEX withdrawals_uuid_uindex ON public.withdrawals (uuid);
 COMMENT ON TABLE public.withdrawals IS 'This is the table that contains all the withdrawals for SQLiggyBank. A withdrawal is a transaction to remove money from a piggy bank by the group administrator.';
 ```
 
