@@ -222,11 +222,10 @@ CREATE TABLE public.goals
     description text DEFAULT NULL,
     target_amount int DEFAULT 0 NOT NULL,
     deadline timestamp DEFAULT now() + interval '1 week' NOT NULL,
-    expiry_date timestamp DEFAULT now() + interval '6 months' NOT NULL,
     piggy_bank_uuid uuid NOT NULL,
     CONSTRAINT piggy_bank_key FOREIGN KEY (piggy_bank_uuid) REFERENCES public.banks (uuid)
 );
-CREATE UNIQUE INDEX goals_uuid_uindex ON public.goals (uuid);
+CREATE UNIQUE INDEX goals_uuid_index ON public.goals (uuid);
 COMMENT ON TABLE public.goals IS 'This is the table that contains all the goals for SQLiggyBank. A goal is an amount of money designated for a piggy bank to have by some deadline.';
 ```
 
