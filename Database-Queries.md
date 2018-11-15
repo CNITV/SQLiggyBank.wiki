@@ -139,10 +139,10 @@ INSERT INTO banks(name, description, amount, group_uuid) VALUES(
 
 ----
 
-## "transactions" CREATE TABLE Query
+## "deposits" CREATE TABLE Query
 
 ```sql
-CREATE TABLE public.transactions
+CREATE TABLE public.deposits
 (
   uuid uuid DEFAULT uuid_generate_v4() PRIMARY KEY NOT NULL,
   amount int DEFAULT 0 NOT NULL,
@@ -150,26 +150,26 @@ CREATE TABLE public.transactions
   payee_uuid uuid NOT NULL,
   timestamp TIMESTAMP DEFAULT now(),
   description text DEFAULT NULL,
-  tags varchar(100) DEFAULT NULL,
+  tags text[] DEFAULT NULL,
   CONSTRAINT piggy_bank_key FOREIGN KEY (piggy_bank_uuid) REFERENCES public.banks (uuid),
   CONSTRAINT payee_key FOREIGN KEY (payee_uuid) REFERENCES public.users (uuid)
 );
-CREATE UNIQUE INDEX transactions_uuid_uindex ON public.transactions (uuid);
-COMMENT ON TABLE public.transactions IS 'This is the table that contains all the transactions for SQLiggyBank. A transaction is a deposit or withdrawal from a piggy bank by anyone.';
+CREATE UNIQUE INDEX transactions_uuid_uindex ON public.deposits (uuid);
+COMMENT ON TABLE public.deposits IS 'This is the table that contains all the deposit for SQLiggyBank. A deposit is a transaction to insert money in a piggy bank by anyone.';
 ```
 
 -----
 
-## "transactions" INSERT Query
+## "deposits" INSERT Query
 
 ```sql
-INSERT INTO transactions(piggy_bank_uuid, payee_uuid, amount) VALUES(
+INSERT INTO desposits(piggy_bank_uuid, payee_uuid, amount) VALUES(
 'PIGGY_BANK_UUID',
 'PAYEE_UUID',
 12
 )
 
-INSERT INTO transaction(piggy_bank_uuid, payee_uuid, amount, description, tags) VALUES (
+INSERT INTO deposits(piggy_bank_uuid, payee_uuid, amount, description, tags) VALUES (
 'PIGGY_BANK_UUID',
 'PAYEE_UUID',
 12,
