@@ -73,10 +73,10 @@ INSERT INTO groups(name, description, owner_uid) VALUES (
 
 ---
 
-## "user_lists" CREATE TABLE Query
+## "group_lists" CREATE TABLE Query
 
 ```sql
-CREATE TABLE public.user_lists
+CREATE TABLE public.group_lists
 (
     id serial PRIMARY KEY NOT NULL,
     user_uuid uuid NOT NULL,
@@ -84,16 +84,16 @@ CREATE TABLE public.user_lists
     CONSTRAINT users_uuid FOREIGN KEY (user_uuid) REFERENCES public.users (uuid),
     CONSTRAINT groups_uuid FOREIGN KEY (group_uuid) REFERENCES public.groups (uuid)
 );
-CREATE UNIQUE INDEX user_lists_id_uindex ON public.user_lists (id);
-COMMENT ON TABLE public.user_lists IS 'This is the table that contains all the user lists for SQLiggyBank. An user list contains a list of all members of a group.';
+CREATE UNIQUE INDEX group_lists_id_uindex ON public.group_lists (id);
+COMMENT ON TABLE public.group_lists IS 'This is the table that contains all the group lists for SQLiggyBank. A group list contains a list of all members of a group.';
 ```
 
 ---
 
-## "user_lists" INSERT Query
+## "group_lists" INSERT Query
 
 ```sql
-INSERT into user_lists(user_uuid, group_uuid) VALUES (
+INSERT into group_lists(user_uuid, group_uuid) VALUES (
 'USER_UUID',
 'GROUP_UUID'
 );
