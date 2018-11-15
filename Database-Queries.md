@@ -154,7 +154,7 @@ CREATE TABLE public.deposits
   CONSTRAINT piggy_bank_key FOREIGN KEY (piggy_bank_uuid) REFERENCES public.banks (uuid),
   CONSTRAINT payee_key FOREIGN KEY (payee_uuid) REFERENCES public.users (uuid)
 );
-CREATE UNIQUE INDEX transactions_uuid_uindex ON public.deposits (uuid);
+CREATE UNIQUE INDEX deposits_uuid_uindex ON public.deposits (uuid);
 COMMENT ON TABLE public.deposits IS 'This is the table that contains all the deposits for SQLiggyBank. A deposit is a transaction to insert money in a piggy bank by anyone.';
 ```
 
@@ -163,7 +163,7 @@ COMMENT ON TABLE public.deposits IS 'This is the table that contains all the dep
 ## "deposits" INSERT Query
 
 ```sql
-INSERT INTO desposits(piggy_bank_uuid, payee_uuid, amount) VALUES(
+INSERT INTO deposits(piggy_bank_uuid, payee_uuid, amount) VALUES(
 'PIGGY_BANK_UUID',
 'PAYEE_UUID',
 12
@@ -193,8 +193,8 @@ CREATE TABLE public.withdrawals
   tags text[] DEFAULT NULL,
   CONSTRAINT piggy_bank_key FOREIGN KEY (piggy_bank_uuid) REFERENCES public.banks (uuid),
 );
-CREATE UNIQUE INDEX transactions_uuid_uindex ON public.deposits (uuid);
-COMMENT ON TABLE public.deposits IS 'This is the table that contains all the withdrawals for SQLiggyBank. A withdrawal is a transaction to remove money from a piggy bank by the group administrator.';
+CREATE UNIQUE INDEX withdrawals_uuid_uindex ON public.deposits (uuid);
+COMMENT ON TABLE public.withdrawals IS 'This is the table that contains all the withdrawals for SQLiggyBank. A withdrawal is a transaction to remove money from a piggy bank by the group administrator.';
 ```
 
 ----
