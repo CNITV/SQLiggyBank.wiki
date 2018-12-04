@@ -191,7 +191,7 @@ CREATE TABLE public.withdrawals
   timestamp TIMESTAMP DEFAULT now(),
   description text DEFAULT NULL,
   tags text[] DEFAULT NULL,
-  CONSTRAINT bank_key FOREIGN KEY (bank_uuid) REFERENCES public.banks (uuid),
+  CONSTRAINT bank_key FOREIGN KEY (bank_uuid) REFERENCES public.banks (uuid)
 );
 CREATE UNIQUE INDEX withdrawals_uuid_uindex ON public.withdrawals (uuid);
 COMMENT ON TABLE public.withdrawals IS 'This is the table that contains all the withdrawals for SQLiggyBank. A withdrawal is a transaction to remove money from a bank by the group administrator.';
